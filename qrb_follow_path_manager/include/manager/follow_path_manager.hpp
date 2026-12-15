@@ -27,7 +27,7 @@ public:
   /**
    * @desc A constructor for FollowPathManager
    */
-  FollowPathManager();
+  explicit FollowPathManager(const std::string & path = "");
 
   /**
    * @desc A destructor for FollowPathManager
@@ -90,7 +90,7 @@ public:
       std::vector<point_2d> & point_list);
 
 private:
-  void init();
+  void init(const std::string & path);
 
   std::shared_ptr<FollowPathPlanner> follow_path_planner_;
   std::shared_ptr<PidController> robot_ctrl_;

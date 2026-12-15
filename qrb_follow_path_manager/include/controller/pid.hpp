@@ -18,7 +18,7 @@ class pidLinear
 public:
   pidLinear() = delete;
 
-  ~pidLinear(){};
+  ~pidLinear() {};
 
   pidLinear(double K_p, double K_i, double K_d);
 
@@ -55,7 +55,7 @@ class pidAngular
 public:
   pidAngular() = delete;
 
-  ~pidAngular(){};
+  ~pidAngular() {};
 
   pidAngular(double K_p, double K_i, double K_d);
 

@@ -14,11 +14,22 @@ namespace qrb
 namespace navigation
 {
 
-VirtualPathManager::VirtualPathManager()
+VirtualPathManager::VirtualPathManager(const std::string & path)
 {
   printf("[%s]: Create VirtualPathManager\n", logger_);
-  virtual_path_helper_ =
-      std::make_shared<VirtualPathHelper>(VIRTUAL_PATH_FILE_PATH, VIRTUAL_PATH_BAKEUP_FILE_PATH);
+  std::string save_file = VIRTUAL_PATH_FILE_PATH;
+  std::string backup_file = VIRTUAL_PATH_BAKEUP_FILE_PATH;
+  if (!path.empty()) {
+    std::string dir = path;
+    if (dir.back() != '/') {
+      dir += '/';
+    }
+    save_file = dir + "virtual_path.xml";
+    backup_file = dir + "virtual_path_backup.xml";
+  }
+  printf("[%s]: virtual path file: %s, backup file: %s\n", logger_, save_file.c_str(),
+      backup_file.c_str());
+  virtual_path_helper_ = std::make_shared<VirtualPathHelper>(save_file, backup_file);
   virtual_path_helper_->load(virtual_path_, bypassing_);
 }
 
@@ -304,7 +315,7 @@ void VirtualPathManager::remove_two_way_virtual_path(uint32_t id, uint32_t adjac
   }
 
   for (auto iter = info->second.adjacent_waypoints.begin();
-       iter != info->second.adjacent_waypoints.end(); iter++) {
+      iter != info->second.adjacent_waypoints.end(); iter++) {
     if (*iter == adjacent_id) {
       iter = info->second.adjacent_waypoints.erase(iter);
       printf("[%s]: remove adjacent waypoint id = %d\n", logger_, adjacent_id);
@@ -340,7 +351,7 @@ bool VirtualPathManager::remove_virtual_path(uint32_t id, vector<uint32_t> & ids
   for (uint32_t i = 0; i < remove_len; i++) {
     uint32_t remove_id = ids[i];
     for (auto iter = info->second.adjacent_waypoints.begin();
-         iter != info->second.adjacent_waypoints.end(); iter++) {
+        iter != info->second.adjacent_waypoints.end(); iter++) {
       if (*iter == remove_id) {
         iter = info->second.adjacent_waypoints.erase(iter);
         printf("[%s]: remove adjacent waypoint id = %d\n", logger_, remove_id);
@@ -372,7 +383,7 @@ void VirtualPathManager::remove_adjacent_waypoint(uint32_t remove_id)
     uint32_t len = adjacent_waypoints.size();
     for (uint32_t i = 0; i < len; i++) {
       for (auto iter = info.second.adjacent_waypoints.begin();
-           iter != info.second.adjacent_waypoints.end(); iter++) {
+          iter != info.second.adjacent_waypoints.end(); iter++) {
         if (*iter == remove_id) {
           iter = info.second.adjacent_waypoints.erase(iter);
           printf("[%s]: remove virtual path(%d -> %d)\n", logger_, id, remove_id);

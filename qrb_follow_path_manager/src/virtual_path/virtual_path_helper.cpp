@@ -295,7 +295,7 @@ bool VirtualPathHelper::parseXMLDocument(tinyxml2::XMLDocument & doc,
   };
 
   for (e_info = root_element->FirstChildElement("waypoint"); e_info;
-       e_info = e_info->NextSiblingElement("waypoint")) {
+      e_info = e_info->NextSiblingElement("waypoint")) {
     auto id = e_info->IntAttribute("id");
     waypoint info;
     info.id = id;
@@ -310,7 +310,7 @@ bool VirtualPathHelper::parseXMLDocument(tinyxml2::XMLDocument & doc,
     int adjacent_waypoint_id;
     tinyxml2::XMLElement * e_sub_info = nullptr;
     for (e_sub_info = e_info->FirstChildElement("adjacent_waypoint"); e_sub_info;
-         e_sub_info = e_sub_info->NextSiblingElement("adjacent_waypoint")) {
+        e_sub_info = e_sub_info->NextSiblingElement("adjacent_waypoint")) {
       if (!read_int_element(e_sub_info, "id", &adjacent_waypoint_id)) {
         return false;
       }
