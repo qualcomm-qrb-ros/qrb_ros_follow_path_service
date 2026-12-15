@@ -16,9 +16,9 @@ namespace qrb
 namespace navigation
 {
 
-FollowPathManager::FollowPathManager()
+FollowPathManager::FollowPathManager(const std::string & path)
 {
-  init();
+  init(path);
 }
 
 FollowPathManager::~FollowPathManager() {}
@@ -194,11 +194,11 @@ bool FollowPathManager::compute_follow_path(bool use_start,
       use_start, start, goal, passing_ids, list, point_list);
 }
 
-void FollowPathManager::init()
+void FollowPathManager::init(const std::string & path)
 {
   robot_ctrl_ = std::shared_ptr<PidController>(new PidController());
 
-  manager_ = std::shared_ptr<VirtualPathManager>(new VirtualPathManager());
+  manager_ = std::shared_ptr<VirtualPathManager>(new VirtualPathManager(path));
 
   detector_ = std::shared_ptr<ObstacleDetector>(new ObstacleDetector());
 

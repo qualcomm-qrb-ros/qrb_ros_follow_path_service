@@ -26,7 +26,12 @@ void NavigationController::init_nodes()
 {
   RCLCPP_INFO(logger_, "init_nodes");
 
-  manager_ = std::shared_ptr<FollowPathManager>(new FollowPathManager());
+  // Directory for virtual path files; empty -> built-in default paths
+  this->declare_parameter<std::string>("path", "");
+  std::string path = this->get_parameter("path").as_string();
+  RCLCPP_INFO(logger_, "virtual path dir param: '%s'", path.c_str());
+
+  manager_ = std::shared_ptr<FollowPathManager>(new FollowPathManager(path));
 
   executor_ = std::shared_ptr<rclcpp::executors::MultiThreadedExecutor>(
       new rclcpp::executors::MultiThreadedExecutor());

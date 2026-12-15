@@ -17,11 +17,19 @@ def generate_launch_description():
         description='LaserScan input topic'
     )
 
+    path_arg = DeclareLaunchArgument(
+        'path',
+        default_value='',
+        description='Directory to store virtual path files (e.g. /tmp/navigation). '
+                    'Empty uses the built-in default path'
+    )
+
     qti_navigation_node = Node(
         package='qrb_ros_follow_path',
         executable='qrb_ros_follow_path',
         output='screen',
         emulate_tty=True,
+        parameters=[{'path': LaunchConfiguration('path')}],
         remappings=[
             ('scan', LaunchConfiguration('scan_topic')),
         ],
@@ -29,6 +37,7 @@ def generate_launch_description():
 
     return LaunchDescription([
         scan_topic_arg,
+        path_arg,
         qti_navigation_node
     ])
 

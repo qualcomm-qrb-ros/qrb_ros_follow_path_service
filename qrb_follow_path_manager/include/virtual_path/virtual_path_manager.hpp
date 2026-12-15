@@ -35,7 +35,8 @@ namespace navigation
 class VirtualPathManager
 {
 public:
-  VirtualPathManager();
+  // path: directory used to store virtual path files. Empty -> use the default macros above.
+  explicit VirtualPathManager(const std::string & path = "");
   ~VirtualPathManager();
 
   void register_get_grid_map_callback(get_grid_map_func_t cb);
